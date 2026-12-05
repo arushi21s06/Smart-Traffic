@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartTraffic | Intelligent Traffic Management</title>
+
+    <script>
+        document.documentElement.setAttribute(
+            "data-theme",
+            localStorage.getItem("smartTrafficTheme") || "light"
+        );
+    </script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">🚦</span>
+            SmartTraffic
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#concepts">FSM & DFA</a>
+            <a href="#about">About</a>
+
+            <button class="theme-toggle" id="themeToggle" type="button">
+                🌙 Dark Mode
+            </button>
+
+            <a href="/simulation" class="nav-button">
+                Launch Simulation ↗
+            </a>
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="status-label">
+                    <span class="status-dot"></span>
+                    INTELLIGENT TRAFFIC MANAGEMENT SYSTEM
+                </div>
+
+                <h1>
+                    Making Roads
+                    <span class="gradient-text">Smarter & Safer.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Experience intelligent traffic signal control through
+                    Finite State Machines. Simulate traffic movements,
+                    manage pedestrian crossings, and prioritize emergency
+                    vehicles through a smart digital intersection.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/simulation" class="primary-button">
+                        Explore Simulation →
+                    </a>
+
+                    <a href="#features" class="secondary-button">
+                        Discover Features
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>4-Way</h3>
+                        <p>Traffic Junction</p>
+                    </div>
+
+                    <div>
+                        <h3>6</h3>
+                        <p>Signal States</p>
+                    </div>
+
+                    <div>
+                        <h3>24/7</h3>
+                        <p>Automated Control</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+            <div class="hero-visual">
+
+                <div class="visual-glow"></div>
+
+                <div class="traffic-card">
+
+                    <div class="card-heading">
+                        <span>LIVE INTERSECTION</span>
+                        <span class="live-indicator">● LIVE</span>
+                    </div>
+
+                    <div class="intersection">
+
+                        <div class="road road-horizontal"></div>
+                        <div class="road road-vertical"></div>
+
+                        <div class="road-lines horizontal-lines"></div>
+                        <div class="road-lines vertical-lines"></div>
+
+                        <div class="signal signal-top">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green active"></span>
+                        </div>
+
+                        <div class="signal signal-bottom">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green active"></span>
+                        </div>
+
+                        <div class="signal signal-left">
+                            <span class="light red active"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+
+                        <div class="signal signal-right">
+                            <span class="light red active"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+
+                        <div class="intersection-center">
+                            <span>SMART</span>
+                            <strong>AI</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer">
+                        <span>● System Ready</span>
+                        <span>Automatic Mode</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <span class="section-tag">WHAT IT OFFERS</span>
+
+                <h2>Intelligence Behind Every Signal</h2>
+
+                <p>
+                    A smarter approach to managing road intersections
+                    using automated signal control.
+                </p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚦</div>
+                    <h3>Automatic Signal Control</h3>
+                    <p>
+                        Automatically switches traffic signals through
+                        predefined states using Finite State Machines.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Live Countdown</h3>
+                    <p>
+                        Monitor the remaining time for each traffic
+                        signal phase through a real-time countdown.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚶</div>
+                    <h3>Pedestrian Requests</h3>
+                    <p>
+                        Allow pedestrians to request a crossing
+                        through the traffic management interface.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚑</div>
+                    <h3>Emergency Priority</h3>
+                    <p>
+                        Register emergency vehicle requests and
+                        display their priority status.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Traffic Monitoring</h3>
+                    <p>
+                        Track signal activity, completed cycles,
+                        and special traffic requests.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Interactive Simulation</h3>
+                    <p>
+                        Start, pause, and reset the traffic system
+                        through an interactive control dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FSM AND DFA SECTION -->
+        <section class="concepts-section" id="concepts">
+
+            <div class="concepts-heading">
+
+                <span class="section-tag">AUTOMATA THEORY</span>
+
+                <h2>Finite State Machine & DFA</h2>
+
+                <p>
+                    Visual representation of finite states, transitions,
+                    input symbols and mathematical automata models.
+                </p>
+
+            </div>
+
+
+            <!-- SMARTTRAFFIC FSM -->
+            <div class="automata-block">
+
+                <div class="automata-title">
+
+                    <span class="concept-label">01 · PROJECT APPLICATION</span>
+
+                    <h3>SmartTraffic – FSM State Diagram</h3>
+
+                    <p>
+                        The traffic controller moves through six predefined
+                        states. Each transition occurs when the corresponding
+                        timer completes.
+                    </p>
+
+                </div>
+
+
+                <div class="automata-diagram">
+
+                    <div class="state-flow">
+
+                        <div class="state-item initial-state">
+                            <span class="state-symbol">q0</span>
+                            <strong>NS GREEN</strong>
+                            <small>North-South Go</small>
+                        </div>
+
+                        <div class="state-transition">
+                            <span>Timer</span>
+                            <b>→</b>
+                        </div>
+
+                        <div class="state-item yellow-state">
+                            <span class="state-symbol">q1</span>
+                            <strong>NS YELLOW</strong>
+                            <small>North-South Caution</small>
+                        </div>
+
+                        <div class="state-transition">
+                            <span>Timer</span>
+                            <b>→</b>
+                        </div>
+
+                        <div class="state-item red-state">
+                            <span class="state-symbol">q2</span>
+                            <strong>ALL RED 1</strong>
+                            <small>Safety Transition</small>
+                        </div>
+
+                        <div class="state-transition">
+                            <span>Timer</span>
+                            <b>→</b>
+                        </div>
+
+                        <div class="state-item initial-state">
+                            <span class="state-symbol">q3</span>
+                            <strong>EW GREEN</strong>
+                            <small>East-West Go</small>
+                        </div>
+
+                        <div class="state-transition">
+                            <span>Timer</span>
+                            <b>→</b>
+                        </div>
+
+                        <div class="state-item yellow-state">
+                            <span class="state-symbol">q4</span>
+                            <strong>EW YELLOW</strong>
+                            <small>East-West Caution</small>
+                        </div>
+
+                        <div class="state-transition">
+                            <span>Timer</span>
+                            <b>→</b>
+                        </div>
+
+                        <div class="state-item red-state">
+                            <span class="state-symbol">q5</span>
+                            <strong>ALL RED 2</strong>
+                            <small>Safety Transition</small>
+                        </div>
+
+                    </div>
+
+                    <div class="diagram-loop">
+                        ↻ After q5, the controller returns to q0.
+                    </div>
+
+                </div>
+
+
+                <div class="state-description">
+
+                    <h4>State Notations</h4>
+
+                    <div class="state-description-grid">
+
+                        <div><strong>q0</strong><span>North-South Green</span></div>
+                        <div><strong>q1</strong><span>North-South Yellow</span></div>
+                        <div><strong>q2</strong><span>All Red – First Transition</span></div>
+                        <div><strong>q3</strong><span>East-West Green</span></div>
+                        <div><strong>q4</strong><span>East-West Yellow</span></div>
+                        <div><strong>q5</strong><span>All Red – Second Transition</span></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FSM MATHEMATICAL REPRESENTATION -->
+                <div class="tuple-card">
+
+                    <h4>SmartTraffic FSM Representation</h4>
+
+                    <p class="tuple-intro">
+                        SmartTraffic uses a Moore-style state machine,
+                        where the output depends on the current state.
+                    </p>
+
+                    <div class="formula-box">
+                        M = (Q, Σ, O, δ, λ, q0)
+                    </div>
+
+                    <div class="tuple-details">
+
+                        <p>
+                            <strong>Q:</strong>
+                            {q0, q1, q2, q3, q4, q5} – Set of states.
+                        </p>
+
+                        <p>
+                            <strong>Σ:</strong>
+                            Input events such as timer completion,
+                            pedestrian request and emergency request.
+                        </p>
+
+                        <p>
+                            <strong>O:</strong>
+                            Traffic signal outputs – Red, Yellow and Green.
+                        </p>
+
+                        <p>
+                            <strong>δ:</strong>
+                            State transition function that determines
+                            the next state.
+                        </p>
+
+                        <p>
+                            <strong>λ:</strong>
+                            Output function that determines the signal
+                            output for each state.
+                        </p>
+
+                        <p>
+                            <strong>q0:</strong>
+                            Initial state – North-South Green.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DFA DIAGRAM -->
+            <div class="automata-block dfa-block">
+
+                <div class="automata-title">
+
+                    <span class="concept-label">02 · AUTOMATA EXAMPLE</span>
+
+                    <h3>Deterministic Finite Automaton (DFA)</h3>
+
+                    <p>
+                        This DFA accepts binary strings that end with
+                        the symbol 1. It contains two states and uses
+                        the input alphabet {0, 1}.
+                    </p>
+
+                </div>
+
+
+                <div class="dfa-diagram">
+
+                    <svg viewBox="0 0 650 300"
+                        role="img"
+                        aria-label="DFA diagram accepting binary strings ending in one">
+
+                        <defs>
+                            <marker id="dfaArrow"
+                                markerWidth="10"
+                                markerHeight="10"
+                                refX="8"
+                                refY="3"
+                                orient="auto">
+
+                                <path d="M0,0 L0,6 L9,3 z" fill="#7185ff" />
+
+                            </marker>
+                        </defs>
+
+                        <!-- Initial arrow -->
+                        <path d="M25 150 L108 150"
+                            stroke="#7185ff"
+                            stroke-width="2.5"
+                            fill="none"
+                            marker-end="url(#dfaArrow)" />
+
+                        <!-- q0 self loop -->
+                        <path d="M135 118 C90 35, 235 35, 195 118"
+                            stroke="#7185ff"
+                            stroke-width="2.5"
+                            fill="none"
+                            marker-end="url(#dfaArrow)" />
+
+                        <text x="165" y="42"
+                            class="dfa-edge-label">0</text>
+
+                        <!-- q0 to q1 -->
+                        <path d="M210 150 L430 150"
+                            stroke="#7185ff"
+                            stroke-width="2.5"
+                            fill="none"
+                            marker-end="url(#dfaArrow)" />
+
+                        <text x="315" y="132"
+                            class="dfa-edge-label">1</text>
+
+                        <!-- q1 self loop -->
+                        <path d="M455 118 C410 35, 555 35, 515 118"
+                            stroke="#7185ff"
+                            stroke-width="2.5"
+                            fill="none"
+                            marker-end="url(#dfaArrow)" />
+
+                        <text x="485" y="42"
+                            class="dfa-edge-label">1</text>
+
+                        <!-- q1 to q0 -->
+                        <path d="M435 183 C340 265, 235 265, 190 183"
+                            stroke="#7185ff"
+                            stroke-width="2.5"
+                            fill="none"
+                            marker-end="url(#dfaArrow)" />
+
+                        <text x="315" y="253"
+                            class="dfa-edge-label">0</text>
+
+                        <!-- q0 -->
+                        <circle cx="165" cy="150" r="43"
+                            class="dfa-state" />
+
+                        <text x="165" y="156"
+                            class="dfa-state-label">q0</text>
+
+                        <!-- q1 accepting state -->
+                        <circle cx="475" cy="150" r="43"
+                            class="dfa-final-state" />
+
+                        <circle cx="475" cy="150" r="35"
+                            class="dfa-final-inner" />
+
+                        <text x="475" y="156"
+                            class="dfa-state-label">q1</text>
+
+                    </svg>
+
+                    <div class="dfa-legend">
+
+                        <span>
+                            <i class="legend-circle"></i>
+                            Normal State
+                        </span>
+
+                        <span>
+                            <i class="legend-double-circle"></i>
+                            Final / Accepting State
+                        </span>
+
+                        <span>
+                            <i class="legend-arrow">→</i>
+                            Initial Direction
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DFA STATE MEANINGS -->
+                <div class="state-description">
+
+                    <h4>State Notations</h4>
+
+                    <div class="dfa-state-grid">
+
+                        <div class="dfa-state-card">
+                            <span class="dfa-q">q0</span>
+
+                            <div>
+                                <strong>Initial State</strong>
+                                <p>
+                                    The string is empty or the last
+                                    symbol read is 0.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="dfa-state-card">
+                            <span class="dfa-q final-q">q1</span>
+
+                            <div>
+                                <strong>Final / Accepting State</strong>
+                                <p>
+                                    The last symbol read is 1.
+                                    Therefore, the string is accepted.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DFA FIVE TUPLE -->
+                <div class="tuple-card">
+
+                    <h4>DFA – Five Tuple Representation</h4>
+
+                    <div class="formula-box">
+                        M = (Q, Σ, δ, q0, F)
+                    </div>
+
+                    <div class="tuple-details">
+
+                        <p>
+                            <strong>Q:</strong>
+                            {q0, q1} – Finite set of states.
+                        </p>
+
+                        <p>
+                            <strong>Σ:</strong>
+                            {0, 1} – Input alphabet.
+                        </p>
+
+                        <p>
+                            <strong>δ:</strong>
+                            Transition function.
+                        </p>
+
+                        <p>
+                            <strong>q0:</strong>
+                            Initial state.
+                        </p>
+
+                        <p>
+                            <strong>F:</strong>
+                            {q1} – Set of final / accepting states.
+                        </p>
+
+                    </div>
+
+
+                    <h4 class="transition-heading">Transition Table</h4>
+
+                    <div class="transition-table-wrapper">
+
+                        <table class="transition-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Current State</th>
+                                    <th>Input 0</th>
+                                    <th>Input 1</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>q0</td>
+                                    <td>q0</td>
+                                    <td>q1</td>
+                                </tr>
+
+                                <tr>
+                                    <td>q1</td>
+                                    <td>q0</td>
+                                    <td>q1</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="acceptance-note">
+                        <strong>Example:</strong>
+                        <span>
+                            Input 1011 is accepted because its last
+                            symbol is 1. Input 1010 is rejected because
+                            its last symbol is 0.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT APPLICATION NOTE -->
+            <div class="concept-takeaway">
+
+                <h3>Automata Theory in SmartTraffic</h3>
+
+                <p>
+                    SmartTraffic applies finite-state machine concepts
+                    to control traffic signals through predefined states,
+                    input events and transition rules. The state diagram
+                    illustrates how the controller manages the traffic
+                    signal sequence.
+                </p>
+
+                <a href="/simulation" class="primary-button">
+                    Experience the FSM in Action →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <span class="section-tag">ABOUT THE PROJECT</span>
+
+                <h2>Built on the Logic of Finite State Machines</h2>
+
+                <p>
+                    SmartTraffic demonstrates how Finite State Machines
+                    can be applied to real-world traffic signal management.
+                    Each signal phase represents a defined state, and the
+                    controller manages transitions between these states
+                    while maintaining safe traffic movement.
+                </p>
+
+                <a href="/simulation" class="primary-button">
+                    Try the Live Demo →
+                </a>
+
+            </div>
+
+
+            <div class="about-visual">
+
+                <div class="state-box active-state">NS GREEN</div>
+
+                <div class="state-arrow">↓</div>
+
+                <div class="state-box">NS YELLOW</div>
+
+                <div class="state-arrow">↓</div>
+
+                <div class="state-box">ALL RED</div>
+
+                <div class="state-arrow">↓</div>
+
+                <div class="state-box">EW GREEN</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+
+            <h2>Ready to Explore Smart Traffic Control?</h2>
+
+            <p>
+                Enter the simulation and see intelligent traffic
+                signal management in action.
+            </p>
+
+            <a href="/simulation" class="primary-button">
+                Launch SmartTraffic →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="logo">
+            <span class="logo-icon">🚦</span>
+            SmartTraffic
+        </div>
+
+        <p>Intelligent Traffic Signal Control & Simulation System</p>
+
+        <span>© 2026 SmartTraffic. All rights reserved.</span>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+</body>
+
+</html>

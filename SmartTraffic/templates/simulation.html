@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartTraffic | Live Simulation</title>
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("smartTrafficTheme") || "light";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/simulation.css') }}">
+</head>
+
+<body>
+
+<main class="simulation-page">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>Smart</span>Traffic
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/simulation" class="active">Simulation</a>
+
+            <button class="theme-toggle" id="themeToggle" type="button">
+                🌙 Dark Mode
+            </button>
+        </div>
+
+    </nav>
+
+
+    <!-- COMPACT HEADER -->
+    <header class="dashboard-heading compact-heading">
+
+        <div>
+            <h1>Smart Traffic Simulation</h1>
+            <p>Intelligent traffic control using finite automata and adaptive density.</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+    </header>
+
+
+    <!-- LIVE STATUS BAR -->
+    <section class="quick-stats">
+
+        <div class="quick-stat">
+            <span>Current Phase</span>
+            <strong id="currentPhase">STOPPED</strong>
+        </div>
+
+        <div class="quick-stat">
+            <span>Countdown</span>
+            <strong><span id="countdown">0</span> sec</strong>
+        </div>
+
+        <div class="quick-stat">
+            <span>Traffic Cycles</span>
+            <strong id="totalCycles">0</strong>
+        </div>
+
+        <div class="quick-stat">
+            <span>Emergency Events</span>
+            <strong id="totalEmergencies">0</strong>
+        </div>
+
+        <div class="quick-stat">
+            <span>Controller</span>
+            <strong id="controllerStatus">IDLE</strong>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN SIMULATION WORKSPACE -->
+    <section class="simulation-workspace">
+
+        <!-- LEFT: INTERSECTION AND VEHICLE COUNTS -->
+        <div class="workspace-main">
+
+            <section class="panel intersection-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Live Traffic Intersection</h2>
+                        <p>Four-direction traffic monitoring</p>
+                    </div>
+
+                    <div class="intersection-actions">
+
+                        <span class="live-badge">● LIVE</span>
+
+                        <button class="fullscreen-btn" id="fullscreenBtn" type="button">
+                            ⛶ Fullscreen
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOUR-DIRECTION VEHICLE COUNTS -->
+                <div class="direction-counts">
+
+                    <div class="direction-count north-count">
+                        <span class="count-direction">NORTH</span>
+                        <strong id="northVehicleCount">0</strong>
+                        <small>Vehicles</small>
+                    </div>
+
+                    <div class="direction-count south-count">
+                        <span class="count-direction">SOUTH</span>
+                        <strong id="southVehicleCount">0</strong>
+                        <small>Vehicles</small>
+                    </div>
+
+                    <div class="direction-count east-count">
+                        <span class="count-direction">EAST</span>
+                        <strong id="eastVehicleCount">0</strong>
+                        <small>Vehicles</small>
+                    </div>
+
+                    <div class="direction-count west-count">
+                        <span class="count-direction">WEST</span>
+                        <strong id="westVehicleCount">0</strong>
+                        <small>Vehicles</small>
+                    </div>
+
+                </div>
+
+
+                <!-- INTERSECTION -->
+                <div class="traffic-intersection" id="trafficIntersection">
+
+                    <div class="intersection-road horizontal-road"></div>
+                    <div class="intersection-road vertical-road"></div>
+
+                    <div class="lane-lines horizontal-lane"></div>
+                    <div class="lane-lines vertical-lane"></div>
+
+
+                    <!-- PEDESTRIAN ZEBRA CROSSINGS -->
+                    <div class="zebra-crossing crossing-north"></div>
+                    <div class="zebra-crossing crossing-south"></div>
+                    <div class="zebra-crossing crossing-east"></div>
+                    <div class="zebra-crossing crossing-west"></div>
+
+
+                    <!-- DIRECTION LABELS -->
+                    <div class="direction-label north-label">NORTH</div>
+                    <div class="direction-label south-label">SOUTH</div>
+                    <div class="direction-label east-label">EAST</div>
+                    <div class="direction-label west-label">WEST</div>
+
+
+                    <!-- NORTH SIGNAL -->
+                    <div class="traffic-signal north-signal">
+                        <div class="signal-light red" id="northRed"></div>
+                        <div class="signal-light yellow" id="northYellow"></div>
+                        <div class="signal-light green" id="northGreen"></div>
+                    </div>
+
+
+                    <!-- SOUTH SIGNAL -->
+                    <div class="traffic-signal south-signal">
+                        <div class="signal-light red" id="southRed"></div>
+                        <div class="signal-light yellow" id="southYellow"></div>
+                        <div class="signal-light green" id="southGreen"></div>
+                    </div>
+
+
+                    <!-- EAST SIGNAL -->
+                    <div class="traffic-signal east-signal">
+                        <div class="signal-light red" id="eastRed"></div>
+                        <div class="signal-light yellow" id="eastYellow"></div>
+                        <div class="signal-light green" id="eastGreen"></div>
+                    </div>
+
+
+                    <!-- WEST SIGNAL -->
+                    <div class="traffic-signal west-signal">
+                        <div class="signal-light red" id="westRed"></div>
+                        <div class="signal-light yellow" id="westYellow"></div>
+                        <div class="signal-light green" id="westGreen"></div>
+                    </div>
+
+
+                    <!-- MOVING VEHICLES -->
+                    <div class="moving-traffic" id="movingTraffic">
+
+                        <div class="vehicle-lane north-vehicle-lane" id="northVehicles"></div>
+
+                        <div class="vehicle-lane south-vehicle-lane" id="southVehicles"></div>
+
+                        <div class="vehicle-lane east-vehicle-lane" id="eastVehicles"></div>
+
+                        <div class="vehicle-lane west-vehicle-lane" id="westVehicles"></div>
+
+
+                        <!-- AMBULANCE -->
+                        <div class="emergency-vehicle" id="ambulance" style="display: none;">
+                            🚑
+                        </div>
+
+                    </div>
+
+
+                    <!-- PEDESTRIANS -->
+                    <div class="pedestrian-crossing" id="pedestrianCrossing">
+
+                        <div class="pedestrian-group" id="pedestrianGroup">
+                            🚶 🚶‍♀️ 🚶
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SIGNAL LEGEND -->
+                <div class="signal-legend">
+
+                    <div>
+                        <span class="legend-dot red-dot"></span>
+                        Red - Stop
+                    </div>
+
+                    <div>
+                        <span class="legend-dot yellow-dot"></span>
+                        Yellow - Wait
+                    </div>
+
+                    <div>
+                        <span class="legend-dot green-dot"></span>
+                        Green - Go
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRAFFIC ACTIVITY -->
+            <section class="panel activity-panel compact-activity">
+
+                <div class="activity-item">
+                    <span>Total Pedestrian Crossings</span>
+                    <strong id="totalPedestrians">0</strong>
+                </div>
+
+                <div class="activity-item">
+                    <span>Emergency Events</span>
+                    <strong id="emergencyCount">0</strong>
+                </div>
+
+                <div class="activity-item">
+                    <span>Current Signal</span>
+                    <strong id="signalStatus">System stopped</strong>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RIGHT: CONTROL PANEL -->
+        <aside class="workspace-controls">
+
+
+            <!-- SIMULATION CONTROLS -->
+            <section class="panel controller-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Simulation Controls</h2>
+                        <p>Control the traffic system</p>
+                    </div>
+
+                </div>
+
+                <div class="control-buttons">
+
+                    <button class="control-btn start-btn" id="startBtn" type="button">
+                        ▶ START
+                    </button>
+
+                    <button class="control-btn pause-btn" id="pauseBtn" type="button">
+                        ⏸ PAUSE
+                    </button>
+
+                    <button class="control-btn reset-btn" id="resetBtn" type="button">
+                        ↻ RESET
+                    </button>
+
+                </div>
+
+                <div class="phase-information">
+
+                    <span>Simulation Information</span>
+
+                    <p id="runningStatus">
+                        Start the simulation to begin traffic control.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRIORITY REQUESTS -->
+            <section class="panel request-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Priority Controls</h2>
+                        <p>Special traffic requests</p>
+                    </div>
+
+                </div>
+
+
+                <!-- PEDESTRIAN DIRECTION -->
+                <label for="pedestrianDirection">
+                    Pedestrian Crossing Direction
+                </label>
+
+                <select id="pedestrianDirection">
+                    <option value="NORTH">North</option>
+                    <option value="SOUTH">South</option>
+                    <option value="EAST">East</option>
+                    <option value="WEST">West</option>
+                </select>
+
+                <button
+                    class="request-btn pedestrian-btn"
+                    id="pedestrianBtn"
+                    type="button">
+
+                    🚶 REQUEST PEDESTRIAN WALK
+
+                </button>
+
+
+                <div class="request-divider"></div>
+
+
+                <!-- EMERGENCY DIRECTION -->
+                <label for="emergencyDirection">
+                    Emergency Vehicle Direction
+                </label>
+
+                <select id="emergencyDirection">
+
+                    <option value="NORTH">North</option>
+                    <option value="SOUTH">South</option>
+                    <option value="EAST">East</option>
+                    <option value="WEST">West</option>
+
+                </select>
+
+                <button
+                    class="request-btn emergency-btn"
+                    id="emergencyBtn"
+                    type="button">
+
+                    🚑 EMERGENCY PRIORITY
+
+                </button>
+
+
+                <div class="request-message" id="requestMessage">
+                    No special requests currently active.
+                </div>
+
+            </section>
+
+
+            <!-- ADAPTIVE DENSITY -->
+            <section class="panel density-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Adaptive Density</h2>
+                        <p>Adjust traffic volume</p>
+                    </div>
+
+                </div>
+
+
+                <!-- NORTH-SOUTH DENSITY -->
+                <div class="density-control">
+
+                    <label for="nsVehicleCount">
+                        North-South Vehicles
+                    </label>
+
+                    <div class="density-input-row">
+
+                        <input
+                            type="number"
+                            id="nsVehicleCount"
+                            min="0"
+                            max="30"
+                            value="5">
+
+                        <button
+                            class="request-btn"
+                            id="updateNSDensity"
+                            type="button">
+
+                            UPDATE
+
+                        </button>
+
+                    </div>
+
+                    <div class="density-result">
+
+                        <span>
+                            Density: <strong id="nsDensity">LOW</strong>
+                        </span>
+
+                        <span>
+                            Green: <strong id="nsGreenDuration">5 seconds</strong>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="request-divider"></div>
+
+
+                <!-- EAST-WEST DENSITY -->
+                <div class="density-control">
+
+                    <label for="ewVehicleCount">
+                        East-West Vehicles
+                    </label>
+
+                    <div class="density-input-row">
+
+                        <input
+                            type="number"
+                            id="ewVehicleCount"
+                            min="0"
+                            max="30"
+                            value="5">
+
+                        <button
+                            class="request-btn"
+                            id="updateEWDensity"
+                            type="button">
+
+                            UPDATE
+
+                        </button>
+
+                    </div>
+
+                    <div class="density-result">
+
+                        <span>
+                            Density: <strong id="ewDensity">LOW</strong>
+                        </span>
+
+                        <span>
+                            Green: <strong id="ewGreenDuration">5 seconds</strong>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="request-message" id="densityMessage">
+                    Enter vehicle count and update density.
+                </div>
+
+            </section>
+
+        </aside>
+
+    </section>
+
+
+    <!-- COLLAPSIBLE ANALYTICS -->
+    <details class="panel analytics-panel">
+
+        <summary>
+
+            <span>📊 Traffic Statistics & Analytics</span>
+
+            <span>View Details ＋</span>
+
+        </summary>
+
+
+        <div class="analytics-content">
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card">
+                    <span>Total Vehicles in Traffic</span>
+                    <h2 id="totalVehicles">10</h2>
+                    <small>Currently entered vehicles</small>
+                </div>
+
+                <div class="analytics-card">
+                    <span>Total Vehicles Served</span>
+                    <h2 id="totalVehiclesServed">0</h2>
+                    <small>Estimated vehicles served</small>
+                </div>
+
+                <div class="analytics-card">
+                    <span>North-South Vehicles Served</span>
+                    <h2 id="nsVehiclesServed">0</h2>
+                    <small>North-South direction</small>
+                </div>
+
+                <div class="analytics-card">
+                    <span>East-West Vehicles Served</span>
+                    <h2 id="ewVehiclesServed">0</h2>
+                    <small>East-West direction</small>
+                </div>
+
+                <div class="analytics-card">
+                    <span>Average Waiting Time</span>
+                    <h2>
+                        <span id="averageWaitingTime">0</span>
+                        <small>sec</small>
+                    </h2>
+                </div>
+
+                <div class="analytics-card">
+                    <span>North-South Average Wait</span>
+                    <h2>
+                        <span id="nsAverageWait">0</span>
+                        <small>sec</small>
+                    </h2>
+                </div>
+
+                <div class="analytics-card">
+                    <span>East-West Average Wait</span>
+                    <h2>
+                        <span id="ewAverageWait">0</span>
+                        <small>sec</small>
+                    </h2>
+                </div>
+
+                <div class="analytics-card">
+                    <span>Pedestrian Requests</span>
+                    <h2 id="analyticsPedestrians">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="density-comparison">
+
+                <h3>Traffic Density Comparison</h3>
+
+                <div class="comparison-row">
+
+                    <div>
+                        <span>North-South</span>
+                        <strong id="analyticsNSDensity">LOW</strong>
+                    </div>
+
+                    <div>
+                        <span>East-West</span>
+                        <strong id="analyticsEWDensity">LOW</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="analytics-note">
+
+                Note: Vehicle-served counts and waiting times are estimated
+                simulation values, not measurements from real traffic sensors.
+
+            </div>
+
+        </div>
+
+    </details>
+
+
+    <!-- FOOTER -->
+    <div class="back-home">
+        <a href="/">← Back to Home</a>
+    </div>
+
+</main>
+
+
+<!-- THEME CONTROLLER -->
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+<!-- SIMULATION CONTROLLER -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

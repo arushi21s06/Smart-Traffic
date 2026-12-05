@@ -1,0 +1,2448 @@
+/* ==========================================
+   SMARTTRAFFIC - GLOBAL STYLES
+   LIGHT MODE + DARK MODE
+========================================== */
+
+/* ==========================================
+   THEME VARIABLES
+========================================== */
+
+:root {
+    color-scheme: light;
+
+    --page-bg: #f5f7fc;
+    --section-bg: #edf1f9;
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+
+    --text-color: #172033;
+    --heading-color: #111827;
+    --muted-text: #667085;
+
+    --card-bg: #ffffff;
+    --card-gradient: linear-gradient(145deg, #ffffff, #f3f5fb);
+    --border-color: #e0e5ef;
+
+    --input-bg: #ffffff;
+    --inner-bg: #f1f4fa;
+
+    --road-bg: #303b4b;
+    --intersection-bg: #e7ebf2;
+
+    --button-border: #cbd3e1;
+    --footer-border: #e0e5ef;
+
+    --shadow-color: rgba(30, 41, 59, 0.08);
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page-bg: #080d1a;
+    --section-bg: #0c1323;
+    --navbar-bg: rgba(8, 13, 26, 0.95);
+
+    --text-color: #f5f7ff;
+    --heading-color: #f5f7ff;
+    --muted-text: #9ba7bd;
+
+    --card-bg: #151e35;
+    --card-gradient: linear-gradient(145deg, #151e35, #10172a);
+    --border-color: #293653;
+
+    --input-bg: #111b2b;
+    --inner-bg: #111b30;
+
+    --road-bg: #303b4b;
+    --intersection-bg: #111b2b;
+
+    --button-border: #34405b;
+    --footer-border: #202b40;
+
+    --shadow-color: rgba(0, 0, 0, 0.35);
+}
+
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--page-bg);
+    color: var(--text-color);
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 80px;
+    padding: 0 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--navbar-bg);
+    border-bottom: 1px solid var(--border-color);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    backdrop-filter: blur(15px);
+
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+
+    color: var(--heading-color);
+}
+
+.logo-icon {
+    font-size: 27px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    font-size: 14px;
+    color: var(--muted-text);
+}
+
+.nav-links a {
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--heading-color);
+}
+
+/* Launch Simulation Button */
+
+.nav-links .nav-button {
+    background: linear-gradient(135deg, #536dfe, #8b5cf6);
+    color: white;
+
+    padding: 12px 20px;
+    border-radius: 9px;
+
+    font-weight: 600;
+}
+
+.nav-links .nav-button:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(83, 109, 254, 0.25);
+}
+
+
+/* ==========================================
+   THEME TOGGLE BUTTON
+========================================== */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    background: var(--card-bg);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    border-color: #687cff;
+    color: #687cff;
+    transform: translateY(-2px);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #687cff;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero {
+    min-height: 650px;
+    padding: 100px 8%;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 50px;
+
+    position: relative;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.status-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 9px 14px;
+
+    background: rgba(70, 100, 255, 0.1);
+    border: 1px solid rgba(100, 120, 255, 0.25);
+    border-radius: 30px;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #6379dc;
+
+    margin-bottom: 28px;
+}
+
+html[data-theme="dark"] .status-label {
+    color: #aabaff;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #4ade80;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px #4ade80;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.13;
+    letter-spacing: -2.5px;
+    font-weight: 800;
+
+    color: var(--heading-color);
+}
+
+.gradient-text {
+    display: block;
+
+    background: linear-gradient(90deg, #6387ff, #b17cff);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+    color: var(--muted-text);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin-top: 25px;
+    max-width: 570px;
+}
+
+
+/* ==========================================
+   HERO BUTTONS
+========================================== */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 23px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.primary-button {
+    color: white;
+
+    background: linear-gradient(135deg, #536dfe, #8855f7);
+
+    box-shadow: 0 8px 25px rgba(83, 109, 254, 0.2);
+}
+
+.primary-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 30px rgba(83, 109, 254, 0.4);
+}
+
+.secondary-button {
+    border: 1px solid var(--button-border);
+    color: var(--text-color);
+}
+
+.secondary-button:hover {
+    background: var(--section-bg);
+    transform: translateY(-4px);
+}
+
+
+/* ==========================================
+   HERO STATISTICS
+========================================== */
+
+.hero-stats {
+    display: flex;
+    gap: 55px;
+
+    margin-top: 65px;
+}
+
+.hero-stats h3 {
+    font-size: 24px;
+    color: var(--heading-color);
+
+    margin-bottom: 7px;
+}
+
+.hero-stats p {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   TRAFFIC VISUAL
+========================================== */
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    min-height: 440px;
+}
+
+.visual-glow {
+    position: absolute;
+
+    width: 330px;
+    height: 330px;
+
+    background: #4545d8;
+    filter: blur(130px);
+    opacity: 0.25;
+}
+
+.traffic-card {
+    width: 100%;
+    max-width: 440px;
+
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+
+    border-radius: 20px;
+    padding: 24px;
+
+    position: relative;
+    z-index: 2;
+
+    box-shadow: 0 25px 70px var(--shadow-color);
+
+    animation: float 4s ease-in-out infinite;
+
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.card-heading,
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    color: var(--muted-text);
+}
+
+.live-indicator {
+    color: #4ade80;
+}
+
+
+/* ==========================================
+   INTERSECTION VISUAL
+========================================== */
+
+.intersection {
+    height: 320px;
+
+    position: relative;
+    margin: 15px 0;
+
+    overflow: hidden;
+    border-radius: 12px;
+
+    background: var(--intersection-bg);
+}
+
+.road {
+    position: absolute;
+    background: var(--road-bg);
+}
+
+.road-horizontal {
+    width: 100%;
+    height: 110px;
+
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.road-vertical {
+    height: 100%;
+    width: 110px;
+
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.road-lines {
+    position: absolute;
+    z-index: 1;
+    opacity: 0.7;
+}
+
+.horizontal-lines {
+    width: 100%;
+    height: 2px;
+
+    top: 50%;
+    border-top: 2px dashed #a9aeb5;
+}
+
+.vertical-lines {
+    height: 100%;
+    width: 2px;
+
+    left: 50%;
+    border-left: 2px dashed #a9aeb5;
+}
+
+
+/* ==========================================
+   TRAFFIC SIGNALS
+========================================== */
+
+.signal {
+    position: absolute;
+
+    width: 24px;
+    height: 65px;
+
+    background: #090e18;
+    border: 1px solid #4a5669;
+    border-radius: 7px;
+
+    padding: 5px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+
+    z-index: 4;
+}
+
+.signal-top {
+    top: 18px;
+    left: calc(50% + 65px);
+}
+
+.signal-bottom {
+    bottom: 18px;
+    right: calc(50% + 65px);
+}
+
+.signal-left {
+    left: 18px;
+    top: calc(50% - 32px);
+    transform: rotate(-90deg);
+}
+
+.signal-right {
+    right: 18px;
+    top: calc(50% - 32px);
+    transform: rotate(90deg);
+}
+
+.light {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+    background: #29313f;
+}
+
+.light.red.active {
+    background: #ff4545;
+    box-shadow: 0 0 12px #ff4545;
+}
+
+.light.yellow.active {
+    background: #ffce45;
+    box-shadow: 0 0 12px #ffce45;
+}
+
+.light.green.active {
+    background: #35e77b;
+    box-shadow: 0 0 12px #35e77b;
+}
+
+.intersection-center {
+    position: absolute;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #536dfe, #8855f7);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 5;
+
+    box-shadow: 0 0 25px rgba(83, 109, 254, 0.3);
+
+    color: white;
+}
+
+.intersection-center span {
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.intersection-center strong {
+    font-size: 24px;
+}
+
+.card-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* ==========================================
+   FEATURES SECTION
+========================================== */
+
+.features-section {
+    padding: 100px 8%;
+    background: var(--section-bg);
+
+    transition: background 0.3s ease;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-tag {
+    color: #687cff;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    font-size: clamp(28px, 4vw, 40px);
+
+    margin-top: 15px;
+    letter-spacing: -1px;
+
+    color: var(--heading-color);
+}
+
+.section-heading p {
+    color: var(--muted-text);
+
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+
+    border-radius: 14px;
+    padding: 30px;
+
+    transition: 0.35s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #687cff;
+
+    box-shadow: 0 15px 35px var(--shadow-color);
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+
+    background: rgba(94, 112, 255, 0.13);
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+
+    color: var(--heading-color);
+}
+
+.feature-card p {
+    color: var(--muted-text);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   ABOUT SECTION
+========================================== */
+
+.about-section {
+    padding: 110px 8%;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+
+    align-items: center;
+}
+
+.about-content h2 {
+    line-height: 1.3;
+    max-width: 500px;
+}
+
+.about-content p {
+    color: var(--muted-text);
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin: 22px 0 30px;
+}
+
+.about-visual {
+    background: var(--inner-bg);
+    border: 1px solid var(--border-color);
+
+    border-radius: 18px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.state-box {
+    width: 180px;
+    padding: 13px;
+
+    text-align: center;
+
+    border-radius: 8px;
+
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+
+    color: var(--text-color);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.active-state {
+    background: rgba(42, 218, 120, 0.13);
+
+    color: #16a05a;
+    border-color: #4ade80;
+}
+
+html[data-theme="dark"] .active-state {
+    color: #4ade80;
+}
+
+.state-arrow {
+    color: #7587ff;
+    padding: 8px;
+    font-size: 20px;
+}
+
+
+/* ==========================================
+   CALL TO ACTION
+========================================== */
+
+.cta-section {
+    margin: 30px 8% 100px;
+    padding: 70px 25px;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    background: linear-gradient(120deg, #273c9c, #6844b7);
+    color: white;
+}
+
+.cta-section h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    color: white;
+}
+
+.cta-section p {
+    color: #d0d7ff;
+
+    font-size: 14px;
+    margin: 15px 0 30px;
+}
+
+.cta-section .primary-button {
+    background: white;
+    color: #3444a2;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    padding: 35px 8%;
+
+    border-top: 1px solid var(--footer-border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 20px;
+
+    background: var(--page-bg);
+
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.footer p,
+.footer span {
+    color: var(--muted-text);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   SMOOTH THEME TRANSITIONS
+========================================== */
+
+.navbar,
+.hero,
+.features-section,
+.feature-card,
+.about-section,
+.about-visual,
+.traffic-card,
+.footer,
+.state-box,
+.secondary-button,
+.theme-toggle {
+    transition:
+        background-color 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================== */
+
+@media (max-width: 950px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 70px;
+    }
+
+    .hero-visual {
+        margin-top: 30px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 5%;
+        min-height: 70px;
+    }
+
+    .logo {
+        font-size: 18px;
+        gap: 6px;
+    }
+
+    .logo-icon {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .nav-links a:not(.nav-button) {
+        display: none;
+    }
+
+    .nav-links .nav-button {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .theme-toggle {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-stats {
+        gap: 25px;
+    }
+
+    .hero-stats h3 {
+        font-size: 20px;
+    }
+
+    .features-section,
+    .about-section {
+        padding: 75px 6%;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .traffic-card {
+        padding: 15px;
+    }
+
+    .intersection {
+        height: 280px;
+    }
+
+    .cta-section {
+        margin: 20px 6% 70px;
+        padding: 50px 20px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        padding: 0 3%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .nav-links {
+        gap: 5px;
+    }
+
+    .nav-links .nav-button {
+        padding: 9px 8px;
+        font-size: 9px;
+    }
+
+    .theme-toggle {
+        padding: 8px;
+        font-size: 9px;
+    }
+
+    .hero-stats {
+        gap: 15px;
+    }
+
+}
+
+/* ==========================================
+   FSM & DFA - CONCEPTS SECTION
+========================================== */
+
+.concepts-section {
+    padding: 105px 8%;
+    background: var(--page-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.concepts-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+}
+
+.concepts-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    color: var(--heading-color);
+    margin-top: 15px;
+    letter-spacing: -1.5px;
+}
+
+.concepts-heading p {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 17px;
+}
+
+
+/* ==========================================
+   FSM AND DFA CARDS
+========================================== */
+
+.concept-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 65px;
+}
+
+.concept-card {
+    position: relative;
+    padding: 32px;
+    border-radius: 18px;
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: 0.35s ease;
+    animation: conceptFadeUp 0.8s ease both;
+}
+
+.concept-card:hover {
+    transform: translateY(-9px);
+    border-color: #7185ff;
+    box-shadow: 0 20px 45px var(--shadow-color);
+}
+
+.fsm-card {
+    animation-delay: 0.1s;
+}
+
+.dfa-card {
+    animation-delay: 0.25s;
+}
+
+.concept-card::before {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    top: -90px;
+    right: -70px;
+    background: rgba(104, 124, 255, 0.09);
+    transition: 0.4s;
+}
+
+.concept-card:hover::before {
+    transform: scale(1.6);
+}
+
+.concept-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.concept-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 26px;
+    background: rgba(104, 124, 255, 0.13);
+}
+
+.concept-number {
+    color: var(--muted-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.concept-label {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: rgba(104, 124, 255, 0.12);
+    color: #7185ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.concept-card h3 {
+    font-size: 25px;
+    color: var(--heading-color);
+    margin-bottom: 13px;
+}
+
+.concept-card > p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted-text);
+    margin-bottom: 22px;
+}
+
+.concept-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 22px 0;
+}
+
+.concept-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.concept-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: var(--text-color);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.concept-list li::before {
+    content: "✓";
+    color: #35c98a;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.concept-example {
+    margin-top: 25px;
+    padding: 17px;
+    background: var(--inner-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+}
+
+.concept-example strong {
+    display: block;
+    color: var(--heading-color);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.concept-example p {
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   FSM VS DFA COMPARISON
+========================================== */
+
+.comparison-panel {
+    padding: 35px;
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    margin-bottom: 75px;
+    box-shadow: 0 12px 35px var(--shadow-color);
+}
+
+.comparison-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.comparison-heading h3 {
+    font-size: 24px;
+    color: var(--heading-color);
+    margin-bottom: 10px;
+}
+
+.comparison-heading p {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.comparison-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 17px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.comparison-table th {
+    color: #7185ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    background: var(--inner-bg);
+}
+
+.comparison-table td {
+    color: var(--muted-text);
+}
+
+.comparison-table td:first-child {
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-note {
+    margin-top: 25px;
+    padding: 17px 20px;
+    border-left: 4px solid #7185ff;
+    background: rgba(104, 124, 255, 0.08);
+    border-radius: 8px;
+}
+
+.comparison-note p {
+    color: var(--text-color);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   SMARTTRAFFIC FSM FLOW DIAGRAM
+========================================== */
+
+.fsm-visual-section {
+    margin-bottom: 70px;
+}
+
+.fsm-visual-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.fsm-visual-heading h3 {
+    color: var(--heading-color);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.fsm-visual-heading p {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.fsm-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: rgba(46, 204, 113, 0.1);
+    color: #20a66a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+html[data-theme="dark"] .fsm-live-badge {
+    color: #4ade80;
+}
+
+.fsm-live-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35d58a;
+    box-shadow: 0 0 10px #35d58a;
+    animation: livePulse 1.5s infinite;
+}
+
+.fsm-flow-container {
+    padding: 40px 30px;
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    overflow-x: auto;
+    box-shadow: 0 15px 40px var(--shadow-color);
+}
+
+.fsm-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 850px;
+}
+
+.fsm-node {
+    min-width: 115px;
+    padding: 20px 12px;
+    border-radius: 12px;
+    text-align: center;
+    background: var(--inner-bg);
+    border: 1px solid var(--border-color);
+    transition: 0.3s ease;
+    animation: nodeGlow 3s ease-in-out infinite;
+}
+
+.fsm-node:hover {
+    transform: translateY(-7px) scale(1.04);
+    border-color: #7185ff;
+}
+
+.fsm-node span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.fsm-node strong {
+    display: block;
+    color: var(--heading-color);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.start-node {
+    border-color: rgba(46, 204, 113, 0.5);
+    background: rgba(46, 204, 113, 0.08);
+}
+
+.start-node span {
+    color: #20b978;
+}
+
+.yellow-node {
+    border-color: rgba(255, 190, 60, 0.5);
+    background: rgba(255, 190, 60, 0.08);
+}
+
+.yellow-node span {
+    color: #e8a52d;
+}
+
+.red-node {
+    border-color: rgba(255, 90, 90, 0.45);
+    background: rgba(255, 90, 90, 0.08);
+}
+
+.red-node span {
+    color: #ef6666;
+}
+
+.fsm-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 35px;
+}
+
+.connector-line {
+    width: 30px;
+    height: 2px;
+    background: #7185ff;
+    position: relative;
+}
+
+.connector-arrow {
+    color: #7185ff;
+    font-size: 20px;
+    line-height: 10px;
+}
+
+.fsm-connector small {
+    color: var(--muted-text);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.fsm-loop-indicator {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.fsm-loop-indicator strong {
+    color: #7185ff;
+}
+
+
+/* ==========================================
+   SPECIAL FSM EVENTS
+========================================== */
+
+.special-states-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.special-state-card {
+    padding: 27px;
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    transition: 0.35s ease;
+}
+
+.special-state-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px var(--shadow-color);
+}
+
+.pedestrian-special:hover {
+    border-color: #35c98a;
+}
+
+.emergency-special:hover {
+    border-color: #ff6868;
+}
+
+.special-state-card .special-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 18px;
+    background: var(--inner-bg);
+}
+
+.special-state-card h4 {
+    color: var(--heading-color);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.special-state-card p {
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   EXPLANATION AND TAKEAWAY
+========================================== */
+
+.fsm-explanation {
+    padding: 30px;
+    margin-top: 35px;
+    background: var(--inner-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+}
+
+.fsm-explanation h4 {
+    color: var(--heading-color);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.fsm-explanation p {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.concept-takeaway {
+    margin-top: 35px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #273c9c, #6844b7);
+    color: white;
+}
+
+.concept-takeaway h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.concept-takeaway p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #e0e5ff;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.concept-takeaway .primary-button {
+    margin-top: 22px;
+    background: white;
+    color: #3444a2;
+}
+
+
+/* ==========================================
+   CONCEPT SECTION ANIMATIONS
+========================================== */
+
+@keyframes conceptFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes nodeGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(104, 124, 255, 0);
+    }
+
+    50% {
+        box-shadow: 0 5px 18px rgba(104, 124, 255, 0.08);
+    }
+}
+
+@keyframes livePulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(0.75);
+    }
+}
+
+
+/* ==========================================
+   FSM & DFA RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 950px) {
+
+    .concepts-section {
+        padding: 85px 6%;
+    }
+
+    .concept-cards {
+        gap: 18px;
+    }
+
+    .concept-card {
+        padding: 25px;
+    }
+
+    .comparison-panel {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .concepts-section {
+        padding: 75px 6%;
+    }
+
+    .concepts-heading {
+        margin-bottom: 35px;
+    }
+
+    .concept-cards,
+    .special-states-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .concept-card {
+        padding: 23px;
+    }
+
+    .concept-card h3 {
+        font-size: 22px;
+    }
+
+    .comparison-panel {
+        padding: 20px 15px;
+    }
+
+    .comparison-heading h3 {
+        font-size: 20px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 13px;
+        font-size: 11px;
+    }
+
+    .fsm-flow-container {
+        padding: 25px 15px;
+    }
+
+    .fsm-visual-heading h3 {
+        font-size: 23px;
+    }
+
+    .special-state-card {
+        padding: 23px;
+    }
+
+    .fsm-explanation {
+        padding: 23px;
+    }
+
+    .concept-takeaway {
+        padding: 25px 18px;
+    }
+
+    .concept-takeaway h3 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .concept-card,
+    .fsm-node,
+    .fsm-live-badge::before {
+        animation: none !important;
+    }
+
+    .concept-card,
+    .special-state-card,
+    .fsm-node {
+        transition: none !important;
+    }
+
+}
+
+/* ==========================================
+   FSM & DFA - AUTOMATA SECTION
+========================================== */
+
+.concepts-section {
+    padding: 100px 8%;
+    background: var(--section-bg);
+    overflow: hidden;
+}
+
+.concepts-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 65px;
+}
+
+.concepts-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    color: var(--heading-color);
+    margin-top: 15px;
+    letter-spacing: -1.5px;
+}
+
+.concepts-heading p {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   AUTOMATA BLOCKS
+========================================== */
+
+.automata-block {
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 38px;
+    margin-bottom: 45px;
+    box-shadow: 0 15px 40px var(--shadow-color);
+    animation: automataAppear 0.8s ease both;
+}
+
+.automata-title {
+    margin-bottom: 35px;
+}
+
+.automata-title h3 {
+    color: var(--heading-color);
+    font-size: 25px;
+    margin: 13px 0;
+}
+
+.automata-title p {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 750px;
+}
+
+.concept-label {
+    display: inline-block;
+    color: #7185ff;
+    background: rgba(104, 124, 255, 0.12);
+    border-radius: 20px;
+    padding: 7px 13px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   SMARTTRAFFIC FSM DIAGRAM
+========================================== */
+
+.automata-diagram {
+    padding: 35px 25px;
+    border-radius: 15px;
+    background: var(--inner-bg);
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+}
+
+.state-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 900px;
+    padding: 20px 0;
+}
+
+.state-item {
+    min-width: 120px;
+    padding: 18px 10px;
+    border-radius: 13px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s ease;
+}
+
+.state-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px var(--shadow-color);
+}
+
+.state-symbol {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: white;
+    background: #536dfe;
+}
+
+.state-item strong {
+    color: var(--heading-color);
+    font-size: 11px;
+}
+
+.state-item small {
+    color: var(--muted-text);
+    font-size: 9px;
+}
+
+.initial-state {
+    border-color: rgba(46, 204, 113, 0.5);
+}
+
+.initial-state .state-symbol {
+    background: #20b978;
+}
+
+.yellow-state {
+    border-color: rgba(255, 190, 60, 0.6);
+}
+
+.yellow-state .state-symbol {
+    background: #e8a52d;
+}
+
+.red-state {
+    border-color: rgba(255, 90, 90, 0.5);
+}
+
+.red-state .state-symbol {
+    background: #e65353;
+}
+
+.state-transition {
+    min-width: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.state-transition span {
+    color: var(--muted-text);
+    font-size: 9px;
+}
+
+.state-transition b {
+    color: #7185ff;
+    font-size: 24px;
+    animation: arrowMove 1.5s ease-in-out infinite;
+}
+
+.diagram-loop {
+    text-align: center;
+    margin-top: 25px;
+    padding: 14px;
+    border-radius: 9px;
+    background: rgba(104, 124, 255, 0.09);
+    color: #7185ff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   STATE DESCRIPTIONS
+========================================== */
+
+.state-description {
+    margin-top: 35px;
+}
+
+.state-description h4 {
+    color: var(--heading-color);
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.state-description-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.state-description-grid > div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    background: var(--inner-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.state-description-grid > div:hover {
+    border-color: #7185ff;
+    transform: translateY(-3px);
+}
+
+.state-description-grid strong {
+    min-width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(104, 124, 255, 0.15);
+    color: #7185ff;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.state-description-grid span {
+    color: var(--text-color);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   MATHEMATICAL TUPLE CARDS
+========================================== */
+
+.tuple-card {
+    margin-top: 35px;
+    padding: 28px;
+    background: var(--inner-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+}
+
+.tuple-card h4 {
+    color: var(--heading-color);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.tuple-intro {
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.formula-box {
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 12px;
+    text-align: center;
+    background: linear-gradient(120deg, #273c9c, #6844b7);
+    color: white;
+    font-size: clamp(19px, 3vw, 27px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 25px rgba(83, 109, 254, 0.2);
+}
+
+.tuple-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.tuple-details p {
+    padding: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.tuple-details strong {
+    color: #7185ff;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   DFA DIAGRAM
+========================================== */
+
+.dfa-diagram {
+    padding: 25px;
+    border-radius: 15px;
+    background: var(--inner-bg);
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+}
+
+.dfa-diagram svg {
+    display: block;
+    width: 100%;
+    min-width: 500px;
+    max-width: 750px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.dfa-state {
+    fill: var(--card-bg);
+    stroke: #7185ff;
+    stroke-width: 3;
+}
+
+.dfa-final-state {
+    fill: rgba(46, 204, 113, 0.12);
+    stroke: #20b978;
+    stroke-width: 3;
+}
+
+.dfa-final-inner {
+    fill: none;
+    stroke: #20b978;
+    stroke-width: 2;
+}
+
+.dfa-state-label {
+    fill: var(--heading-color);
+    font-size: 18px;
+    font-weight: 800;
+    text-anchor: middle;
+}
+
+.dfa-edge-label {
+    fill: var(--heading-color);
+    font-size: 17px;
+    font-weight: 800;
+    text-anchor: middle;
+}
+
+.dfa-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.dfa-legend span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted-text);
+    font-size: 11px;
+}
+
+.legend-circle,
+.legend-double-circle {
+    width: 15px;
+    height: 15px;
+    border: 2px solid #7185ff;
+    border-radius: 50%;
+}
+
+.legend-double-circle {
+    border: 3px double #20b978;
+}
+
+.legend-arrow {
+    color: #7185ff;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   DFA STATE CARDS
+========================================== */
+
+.dfa-state-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.dfa-state-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    background: var(--inner-bg);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.dfa-state-card:hover {
+    transform: translateY(-5px);
+    border-color: #7185ff;
+}
+
+.dfa-q {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(104, 124, 255, 0.15);
+    color: #7185ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    border: 2px solid #7185ff;
+}
+
+.final-q {
+    border: 4px double #20b978;
+    color: #20b978;
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.dfa-state-card strong {
+    display: block;
+    color: var(--heading-color);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.dfa-state-card p {
+    color: var(--muted-text);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   DFA TRANSITION TABLE
+========================================== */
+
+.transition-heading {
+    margin-top: 30px;
+}
+
+.transition-table-wrapper {
+    overflow-x: auto;
+}
+
+.transition-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 350px;
+}
+
+.transition-table th,
+.transition-table td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.transition-table th {
+    background: rgba(104, 124, 255, 0.12);
+    color: #7185ff;
+    font-weight: 800;
+}
+
+.transition-table td {
+    color: var(--text-color);
+    background: var(--card-bg);
+}
+
+.transition-table td:first-child {
+    font-weight: 800;
+}
+
+.acceptance-note {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 10px;
+    background: rgba(46, 204, 113, 0.09);
+    border-left: 4px solid #20b978;
+}
+
+.acceptance-note strong {
+    color: #20b978;
+    font-size: 13px;
+}
+
+.acceptance-note span {
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   PROJECT TAKEAWAY
+========================================== */
+
+.concept-takeaway {
+    display: block;
+    text-align: center;
+    padding: 45px 30px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #273c9c, #6844b7);
+    color: white;
+}
+
+.concept-takeaway h3 {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.concept-takeaway p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #e0e5ff;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.concept-takeaway .primary-button {
+    display: inline-flex;
+    margin-top: 25px;
+    background: white;
+    color: #3444a2;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes automataAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arrowMove {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 950px) {
+
+    .concepts-section {
+        padding: 80px 6%;
+    }
+
+    .automata-block {
+        padding: 28px;
+    }
+
+    .state-description-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .concepts-section {
+        padding: 70px 5%;
+    }
+
+    .automata-block {
+        padding: 20px 15px;
+    }
+
+    .automata-title h3 {
+        font-size: 21px;
+    }
+
+    .automata-diagram {
+        padding: 20px 12px;
+    }
+
+    .state-description-grid,
+    .tuple-details,
+    .dfa-state-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tuple-card {
+        padding: 20px 15px;
+    }
+
+    .formula-box {
+        padding: 18px 10px;
+    }
+
+    .dfa-diagram {
+        padding: 15px 8px;
+    }
+
+    .dfa-legend {
+        gap: 13px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 15px;
+    }
+
+    .concept-takeaway {
+        padding: 35px 20px;
+    }
+
+    .concept-takeaway h3 {
+        font-size: 21px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .automata-block,
+    .state-transition b {
+        animation: none !important;
+    }
+
+    .state-item,
+    .dfa-state-card {
+        transition: none !important;
+    }
+
+}
+
+/* Fix: Prevent first FSM state from being clipped */
+.automata-diagram {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 30px 25px 35px;
+}
+
+.state-flow {
+    min-width: 650px;
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+}
+
+.state-item:first-child {
+    margin-left: 10px;
+}
+
+/* FSM DIAGRAM - FIRST STATE VISIBILITY FIX */
+
+.automata-diagram {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    padding: 35px 40px !important;
+    box-sizing: border-box;
+    direction: ltr;
+}
+
+.state-flow {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center;
+    width: max-content !important;
+    min-width: max-content !important;
+    padding: 15px 30px !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+.state-flow > * {
+    flex-shrink: 0 !important;
+}
+
+.state-flow > .state-item:first-child {
+    margin-left: 0 !important;
+    position: relative;
+    transform: none !important;
+}
