@@ -5,7 +5,9 @@ An intelligent traffic signal management and simulation system built using **Pyt
 The project demonstrates how computational logic and automation can improve traffic flow and road safety at a four-way intersection.
 
 ---
+# LIVE DEMO🎥 : https://smart-traffic-cscd84suf-arushi21s06s-projects.vercel.app/
 
+---
 ## 🌟 Project Overview
 
 Traditional traffic signals generally operate using fixed timing cycles, regardless of actual traffic conditions.
